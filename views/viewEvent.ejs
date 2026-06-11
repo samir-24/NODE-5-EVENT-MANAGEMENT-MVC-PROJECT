@@ -1,0 +1,118 @@
+<%- include('header') %>
+
+    <section class="view-section section_padding black_bg w-100">
+        <div class="container-fluid px-5">
+
+            <div class="section_title text-center mb-80 mt-5">
+                <h3>All Events</h3>
+            </div>
+            <div class="card-body">
+
+                <div class="table-responsive">
+
+                    <table class="table table-bordered text-center align-middle w-75 mx-auto">
+
+                        <thead class="table-dark">
+                            <tr>
+                                <th>#</th>
+                                <th>Image</th>
+                                <th>Event Name</th>
+                                <th>Organizer</th>
+                                <th>Date</th>
+                                <th>Time</th>
+                                <th>Location</th>
+                                <th>Category</th>
+                                <th>Price</th>
+                                <th>Seats</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            <% allEvents.map((event, index)=> { %>
+
+                                <tr class="align-middle">
+
+                                    <!-- Index -->
+                                    <td class="align-middle">
+                                        <%= index + 1 %>
+                                    </td>
+
+                                    <!-- Image -->
+                                    <td class="align-middle">
+                                        <img src="/assets/uploads/<%= event.eventImage %>" width="70" height="70"
+                                            style="object-fit:cover;">
+                                    </td>
+
+                                    <!-- Event Name -->
+                                    <td class="align-middle">
+                                        <%= event.eventName %>
+                                    </td>
+
+                                    <!-- Organizer -->
+                                    <td class="align-middle">
+                                        <%= event.organizerName %>
+                                    </td>
+
+                                    <!-- Date -->
+                                    <td class="align-middle">
+                                        <%= new Date(event.eventDate).toLocaleDateString('en-GB') %>
+                                    </td>
+
+                                    <!-- Time -->
+                                    <td class="align-middle">
+                                        <%= new Date('1970-01-01T' + event.eventTime) .toLocaleTimeString('en-US',{
+                                            hour:'numeric', minute:'2-digit', hour12:true }) %>
+                                    </td>
+
+                                    <!-- Location -->
+                                    <td class="align-middle">
+                                        <%= event.location %>
+                                    </td>
+
+                                    <!-- Category -->
+                                    <td class="align-middle">
+                                        <%= event.category %>
+                                    </td>
+
+                                    <!-- Price -->
+                                    <td class="align-middle">
+                                        ₹ <%= event.ticketPrice %>
+                                    </td>
+
+                                    <!-- Seats -->
+                                    <td class="align-middle">
+                                        <%= event.totalSeats %>
+                                    </td>
+
+                                    <!-- Status -->
+                                    <td class="align-middle">
+                                        <span class="badge bg-<%= event.status === 'Active' ? 'success' : 'danger' %>">
+                                            <%= event.status %>
+                                        </span>
+                                    </td>
+
+                                    <!-- Action -->
+                                    <td class="align-middle">
+                                        <a href="/editEvent/<%= event._id %>" class="btn btn-warning btn-sm">Edit</a>
+                                        <a href="/deleteEvent/<%= event._id %>" class="btn btn-danger btn-sm"
+                                            onclick="return confirm('Are you sure?')">
+                                            Delete
+                                        </a>
+                                    </td>
+
+                                </tr>
+
+                                <% }) %>
+
+                        </tbody>
+                    </table>
+
+                </div>
+
+            </div>
+    </section>
+
+    <%- include('footer') %>

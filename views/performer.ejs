@@ -1,0 +1,61 @@
+<%- include('header') %>
+<div class="bradcam_area">
+        <div class="single_bradcam  d-flex align-items-center bradcam_bg_1 overlay">
+              <div class="container">
+                    <div class="row align-items-center justify-content-center">
+                       <div class="col-xl-12">
+                          <div class="bradcam_text text-center">
+                            <div class="shape_1 wow fadeInUp" data-wow-duration="1s" data-wow-delay=".2s">
+                                <img src="/assets/images/shape/shape_1.svg" alt="">
+                            </div>
+                            <div class="shape_2 wow fadeInDown" data-wow-duration="1s" data-wow-delay=".3s">
+                                <img src="/assets/images/shape/shape_2.svg" alt="">
+                            </div>
+                                <h3 class="wow fadeInRight" data-wow-duration="1s" data-wow-delay=".3s">Performer</h3>
+                          </div>
+                       </div>
+                    </div>
+              </div>
+           </div>
+     </div>
+     <div class="program_details_area detials_bg_1 overlay2">
+        <div class="container">
+            <div class="row">
+            </div>
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="program_detail_wrap">
+                        <% events.map((event, index)=> { 
+                            const animationClass = index % 2 === 0 ? 'fadeInUp' : 'fadeInRight';
+                            const timeAnimationClass = index % 2 === 0 ? 'fadeInLeft' : 'fadeInRight';
+                            const eventDate = event.eventDate ? new Date(event.eventDate).toLocaleDateString('en-GB', {
+                                day: '2-digit',
+                                month: 'short',
+                                year: 'numeric'
+                            }) : '';
+                        %>
+                            <div class="single_propram">
+                                <div class="inner_wrap">
+                                    <div class="circle_img"></div>
+                                    <div class="porgram_top">
+                                        <span class="wow <%= timeAnimationClass %>" data-wow-duration="1s"
+                                            data-wow-delay=".3s"><%= event.eventTime %></span>
+                                        <h4 class="wow <%= animationClass %>" data-wow-duration="1s"
+                                            data-wow-delay=".4s"><%= eventDate %>
+                                        </h4>
+                                    </div>
+                                    <div class="thumb wow <%= animationClass %>" data-wow-duration="1s"
+                                        data-wow-delay=".5s">
+                                        <img src="/assets/uploads/<%= event.eventImage %>" alt="<%= event.eventName %>">
+                                    </div>
+                                    <h4 class="wow <%= animationClass %>" data-wow-duration="1s"
+                                        data-wow-delay=".6s"><%= event.organizerName %></h4>
+                                </div>
+                            </div>
+                        <% }) %>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+<%- include('footer') %>
